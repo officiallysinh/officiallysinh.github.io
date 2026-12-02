@@ -45,6 +45,7 @@ nav img{height:34px;width:auto}
 .ctas{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--red)}
 .btn.solid{background:var(--red)}
+.ctas .btn{width:170px;justify-content:center}
 .btn:hover,.btn:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .stats{margin-inline:auto;width:min(1240px,calc(100% - 2*max(5vw,16px)));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
 .stat{padding:22px 18px;border-right:1px solid var(--line)}
@@ -102,7 +103,6 @@ h2:hover,.stat b:hover{animation:glitch .4s steps(2) 1}
 .tilt::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(249,52,52,.32),transparent 55%);opacity:0;transition:opacity .25s;mix-blend-mode:screen}
 .tilt:hover::after{opacity:1}
 .tilt>img,.tilt>video{display:block}
-.mag{transition:translate .7s cubic-bezier(.2,.8,.2,1),background .15s,color .15s,border-color .15s}
 .player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}
 .pbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#000;display:grid;place-items:center;padding:0}
 .pbtn svg{width:20px;height:20px;fill:#000}
@@ -274,7 +274,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
   <p class="where">Tucson, AZ and Chicago, IL.</p>
   <div class="ctas">
     <a class="btn solid" href="#booking">Book SINH</a>
-    <a class="btn" href="https://soundcloud.com/officiallysinh">Listen on SoundCloud</a>
+    <a class="btn" href="https://soundcloud.com/officiallysinh">SoundCloud</a>
   </div>
 </header>
 
@@ -445,9 +445,6 @@ document.querySelectorAll('.media>img,.media>video,.media2>img,.media2>video,.me
  if(!FINE)return;w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;w.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');w.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');w.style.setProperty('--gx',(x*100)+'%');w.style.setProperty('--gy',(y*100)+'%')});
  w.addEventListener('pointerleave',()=>{w.style.setProperty('--rx','0deg');w.style.setProperty('--ry','0deg')})});
 if(!FINE)return;
-// magnetic
-const mags=[...document.querySelectorAll('a.btn')].filter(a=>/book sinh/i.test(a.textContent));mags.forEach(m=>m.classList.add('mag'));
-addEventListener('pointermove',e=>{mags.forEach(m=>{const r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,R=Math.max(r.width,r.height)/2+70;if(Math.hypot(dx,dy)<R)m.style.translate=(dx*.14).toFixed(1)+'px '+(dy*.14).toFixed(1)+'px';else if(m.style.translate)m.style.translate=''})},{passive:true});
 })()</script>
 <script>{if(matchMedia("(prefers-reduced-motion: reduce)").matches){const a=document.getElementById("tailAnim");a&&a.remove()}}</script>
 <script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
